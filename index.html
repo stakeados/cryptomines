@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NZ9BB2KV66"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NZ9BB2KV66');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CryptoMines Commander Tools — Fleet Calculator & Expedition Simulator</title>
+  <meta name="description" content="Free tools for CryptoMines: Relive commanders. Fleet builder, expedition simulator, Warp Drive calculator, Wicks Dice odds, and ROI projections.">
+  <meta property="og:title" content="CryptoMines Commander Tools">
+  <meta property="og:description" content="Build smarter fleets. Calculate risks. Deploy with confidence. Free tools for CryptoMines: Relive.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+
+  <!-- ═══════════════════ NAV ═══════════════════ -->
+  <nav id="main-nav">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <span class="brand-icon">⛏️</span>
+        <span class="brand-text">Commander<span class="brand-accent">Tools</span></span>
+      </div>
+      <div class="nav-links">
+        <a href="#fleet-builder" data-i18n="nav_fleet">Fleet Builder</a>
+        <a href="#expedition" data-i18n="nav_expedition">Expeditions</a>
+        <a href="#warp-drive" data-i18n="nav_warp">Warp Drive</a>
+        <a href="#dice" data-i18n="nav_dice">Dice</a>
+        <a href="#roi" data-i18n="nav_roi">ROI</a>
+      </div>
+      <div class="nav-actions">
+        <span class="badge-fixed-rate" title="Fixed pegged rate via Black Market">📦 1 CARGO = $0.10 USDC</span>
+        <button id="lang-toggle" class="btn-lang" onclick="toggleLanguage()" aria-label="Toggle language">
+          <span class="lang-flag">🇪🇸</span>
+          <span class="lang-label">ES</span>
+        </button>
+        <a href="https://cryptomines.app?ref=39f3cdf29cd1" target="_blank" id="nav-cta" class="btn-primary btn-glow" data-i18n="nav_cta">
+          🚀 Play Now
+        </a>
+      </div>
+      <button class="nav-mobile-toggle" onclick="toggleMobileNav()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <header id="hero">
+    <div class="hero-content">
+
+      <h1>
+        <span class="hero-title-line1" data-i18n="hero_title1">CryptoMines: Relive</span>
+        <span class="hero-title-line2" data-i18n="hero_title2">Commander Tools</span>
+      </h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">
+        Build smarter fleets. Calculate risks. Deploy with confidence.<br>
+        Free tools for every Commander in the frontier.
+      </p>
+      <div class="hero-actions">
+        <a href="https://cryptomines.app?ref=39f3cdf29cd1" target="_blank" class="btn-primary btn-lg btn-glow" data-i18n="hero_cta">
+          🚀 Join My Fleet — Start with Bonus
+        </a>
+        <a href="#fleet-builder" class="btn-secondary btn-lg" data-i18n="hero_cta2">
+          ⚙️ Use the Tools
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-value">4</div>
+          <div class="stat-label" data-i18n="hero_stat1">Expedition Zones</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">120x</div>
+          <div class="stat-label" data-i18n="hero_stat2">Max Multiplier</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">USDC</div>
+          <div class="stat-label" data-i18n="hero_stat3">Real Extraction</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">BASE</div>
+          <div class="stat-label" data-i18n="hero_stat4">L2 Network</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════ REFERRAL BANNER ═══════════════════ -->
+  <section id="referral-banner">
+    <div class="container">
+      <div class="banner-content">
+        <div class="banner-text">
+          <h3 data-i18n="banner_title">🛡️ Join through my link and get Welcome Rewards</h3>
+          <p data-i18n="banner_desc">Pancho's Salvage system gives you guaranteed returns on every expedition while you learn. Higher referrer tier = better conditions for you.</p>
+        </div>
+        <a href="https://cryptomines.app?ref=39f3cdf29cd1" target="_blank" class="btn-primary btn-glow" data-i18n="banner_cta">Join My Crew →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FLEET BUILDER ═══════════════════ -->
+  <section id="fleet-builder" class="tool-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-icon">🔧</span>
+        <h2 data-i18n="fleet_title">Fleet Builder Calculator</h2>
+        <p class="section-desc" data-i18n="fleet_desc">Configure your fleet composition and see the total Mining Power, crew count, and estimated performance per zone.</p>
+      </div>
+
+      <div class="tool-grid fleet-grid">
+        <!-- Ship Slots -->
+        <div class="tool-card card-glass">
+          <h3 data-i18n="fleet_ships_title">🚀 Ships (max 10)</h3>
+          <div class="ship-inputs">
+            <div class="input-row">
+              <label><span class="rarity-dot rarity-common"></span> Common</label>
+              <div class="input-stepper">
+                <button onclick="adjustShip('common',-1)">−</button>
+                <input type="number" id="ship-common" value="0" min="0" max="10" readonly>
+                <button onclick="adjustShip('common',1)">+</button>
+              </div>
+              <span class="capacity-info" data-i18n="fleet_cap_1">1 worker</span>
+            </div>
+            <div class="input-row">
+              <label><span class="rarity-dot rarity-uncommon"></span> Uncommon</label>
+              <div class="input-stepper">
+                <button onclick="adjustShip('uncommon',-1)">−</button>
+                <input type="number" id="ship-uncommon" value="0" min="0" max="10" readonly>
+                <button onclick="adjustShip('uncommon',1)">+</button>
+              </div>
+              <span class="capacity-info" data-i18n="fleet_cap_2">2 workers</span>
+            </div>
+            <div class="input-row">
+              <label><span class="rarity-dot rarity-rare"></span> Rare</label>
+              <div class="input-stepper">
+                <button onclick="adjustShip('rare',-1)">−</button>
+                <input type="number" id="ship-rare" value="0" min="0" max="10" readonly>
+                <button onclick="adjustShip('rare',1)">+</button>
+              </div>
+              <span class="capacity-info" data-i18n="fleet_cap_3">3 workers</span>
+            </div>
+            <div class="input-row">
+              <label><span class="rarity-dot rarity-epic"></span> Epic</label>
+              <div class="input-stepper">
+                <button onclick="adjustShip('epic',-1)">−</button>
+                <input type="number" id="ship-epic" value="0" min="0" max="10" readonly>
+                <button onclick="adjustShip('epic',1)">+</button>
+              </div>
+              <span class="capacity-info" data-i18n="fleet_cap_4">4 workers</span>
+            </div>
+            <div class="input-row">
+              <label><span class="rarity-dot rarity-legendary"></span> Legendary</label>
+              <div class="input-stepper">
+                <button onclick="adjustShip('legendary',-1)">−</button>
+                <input type="number" id="ship-legendary" value="0" min="0" max="10" readonly>
+                <button onclick="adjustShip('legendary',1)">+</button>
+              </div>
+              <span class="capacity-info" data-i18n="fleet_cap_5">5 workers</span>
+            </div>
+          </div>
+          <div class="ship-counter">
+            <span data-i18n="fleet_ships_used">Ships used:</span>
+            <span id="ships-used" class="counter-value">0</span> / 10
+          </div>
+        </div>
+
+        <!-- Worker Config — Blueprint Tier + Stars -->
+        <div class="tool-card card-glass">
+          <h3 data-i18n="fleet_workers_title">👷 Worker Configuration</h3>
+          <p class="card-hint" data-i18n="fleet_workers_hint">Select your workers' Blueprint tier and star distribution. Each combination has a unique MP range from the docs.</p>
+          
+          <!-- Blueprint Tier Selector -->
+          <div class="blueprint-selector">
+            <button class="bp-btn active" data-bp="standard" onclick="setBlueprintTier('standard')">
+              <span class="bp-name">Standard</span>
+              <span class="bp-cost">50 <small>CARGO</small></span>
+            </button>
+            <button class="bp-btn" data-bp="advanced" onclick="setBlueprintTier('advanced')">
+              <span class="bp-name">Advanced</span>
+              <span class="bp-cost">200 <small>CARGO</small></span>
+            </button>
+            <button class="bp-btn" data-bp="prototype" onclick="setBlueprintTier('prototype')">
+              <span class="bp-name">Prototype</span>
+              <span class="bp-cost">500 <small>CARGO</small></span>
+            </button>
+            <button class="bp-btn" data-bp="quantum" onclick="setBlueprintTier('quantum')">
+              <span class="bp-name">Quantum</span>
+              <span class="bp-cost">1000 <small>CARGO</small></span>
+            </button>
+          </div>
+
+          <!-- Star Distribution -->
+          <div class="star-distribution">
+            <div class="star-row">
+              <span class="star-label">⭐ <small>(44%)</small></span>
+              <div class="input-stepper star-stepper">
+                <button onclick="adjustWorkerStar(1,-1)">−</button>
+                <input type="number" id="worker-star-1" value="0" min="0" readonly>
+                <button onclick="adjustWorkerStar(1,1)">+</button>
+              </div>
+              <span class="mp-range-hint" id="mp-hint-1">16–18 MP</span>
+            </div>
+            <div class="star-row">
+              <span class="star-label">⭐⭐ <small>(35%)</small></span>
+              <div class="input-stepper star-stepper">
+                <button onclick="adjustWorkerStar(2,-1)">−</button>
+                <input type="number" id="worker-star-2" value="0" min="0" readonly>
+                <button onclick="adjustWorkerStar(2,1)">+</button>
+              </div>
+              <span class="mp-range-hint" id="mp-hint-2">18–23 MP</span>
+            </div>
+            <div class="star-row">
+              <span class="star-label">⭐⭐⭐ <small>(15%)</small></span>
+              <div class="input-stepper star-stepper">
+                <button onclick="adjustWorkerStar(3,-1)">−</button>
+                <input type="number" id="worker-star-3" value="0" min="0" readonly>
+                <button onclick="adjustWorkerStar(3,1)">+</button>
+              </div>
+              <span class="mp-range-hint" id="mp-hint-3">29–61 MP</span>
+            </div>
+            <div class="star-row">
+              <span class="star-label">⭐⭐⭐⭐ <small>(5%)</small></span>
+              <div class="input-stepper star-stepper">
+                <button onclick="adjustWorkerStar(4,-1)">−</button>
+                <input type="number" id="worker-star-4" value="0" min="0" readonly>
+                <button onclick="adjustWorkerStar(4,1)">+</button>
+              </div>
+              <span class="mp-range-hint" id="mp-hint-4">63–147 MP</span>
+            </div>
+            <div class="star-row">
+              <span class="star-label">⭐⭐⭐⭐⭐ <small>(1%)</small></span>
+              <div class="input-stepper star-stepper">
+                <button onclick="adjustWorkerStar(5,-1)">−</button>
+                <input type="number" id="worker-star-5" value="0" min="0" readonly>
+                <button onclick="adjustWorkerStar(5,1)">+</button>
+              </div>
+              <span class="mp-range-hint" id="mp-hint-5">175–700 MP</span>
+            </div>
+          </div>
+
+          <div class="workers-summary">
+            <div class="summary-item">
+              <span data-i18n="fleet_total_seats">Total Seats</span>
+              <span id="total-seats" class="summary-value">0</span>
+            </div>
+            <div class="summary-item">
+              <span data-i18n="fleet_workers_assigned">Workers Assigned</span>
+              <span id="workers-assigned" class="summary-value">0</span>
+            </div>
+            <div class="summary-item">
+              <span data-i18n="fleet_seats_left">Seats Left</span>
+              <span id="seats-left" class="summary-value">0</span>
+            </div>
+          </div>
+          <button class="btn-secondary btn-fill-random" onclick="fillRandomWorkers()" data-i18n="fleet_fill_random">🎲 Fill by Probability</button>
+        </div>
+
+        <!-- Results -->
+        <div class="tool-card card-glass results-card">
+          <h3 data-i18n="fleet_results_title">📊 Fleet Analysis</h3>
+          <div class="fleet-result-main">
+            <div class="result-big">
+              <span class="result-label" data-i18n="fleet_total_mp">Estimated Mining Power</span>
+              <span id="total-mp" class="result-value neon-text">0 MP</span>
+              <span id="total-mp-range" class="result-range"></span>
+            </div>
+          </div>
+          <div class="fleet-result-grid">
+            <div class="result-item">
+              <span class="result-label" data-i18n="fleet_crew_count">Crew Count</span>
+              <span id="crew-count" class="result-value">0</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label" data-i18n="fleet_min_mp">Min MP</span>
+              <span id="fleet-min-mp" class="result-value">0</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label" data-i18n="fleet_max_mp">Max MP</span>
+              <span id="fleet-max-mp" class="result-value">0</span>
+            </div>
+          </div>
+          <div class="fleet-result-grid">
+            <div class="result-item">
+              <span class="result-label" data-i18n="fleet_mint_cost">Mint Cost</span>
+              <span id="fleet-mint-cost" class="result-value">0 <small>CARGO</small></span>
+            </div>
+            <div class="result-item">
+              <span class="result-label" data-i18n="fleet_blueprint">Blueprint Tier</span>
+              <span id="fleet-blueprint-name" class="result-value">Standard</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label" data-i18n="fleet_ships_count">Ships</span>
+              <span id="fleet-ships-count" class="result-value">0</span>
+            </div>
+          </div>
+          <div class="zone-compatibility">
+            <h4 data-i18n="fleet_zone_fit">Zone Compatibility</h4>
+            <div id="zone-bars" class="zone-bars">
+              <!-- Generated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ EXPEDITION SIMULATOR ═══════════════════ -->
+  <section id="expedition" class="tool-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-icon">🗺️</span>
+        <h2 data-i18n="exp_title">Expedition Simulator</h2>
+        <p class="section-desc" data-i18n="exp_desc">Select a zone, set your Cargo commitment, and see the risk/reward breakdown before you deploy.</p>
+      </div>
+
+      <div class="tool-grid exp-grid">
+        <!-- Zone Selector -->
+        <div class="tool-card card-glass">
+          <h3 data-i18n="exp_zone_title">Select Zone</h3>
+          <div class="zone-selector">
+            <button class="zone-btn active" data-zone="odrocury" onclick="selectZone('odrocury')">
+              <span class="zone-diff" style="color:#22c55e">● Easy</span>
+              <span class="zone-name">Odrocury</span>
+              <span class="zone-mult">Max 6x</span>
+            </button>
+            <button class="zone-btn" data-zone="roqd_mar" onclick="selectZone('roqd_mar')">
+              <span class="zone-diff" style="color:#eab308">● Medium</span>
+              <span class="zone-name">Roq'd Mar</span>
+              <span class="zone-mult">Max 25x</span>
+            </button>
+            <button class="zone-btn" data-zone="gagua07" onclick="selectZone('gagua07')">
+              <span class="zone-diff" style="color:#f97316">● Hard</span>
+              <span class="zone-name">Gagua 07</span>
+              <span class="zone-mult">Max 60x</span>
+            </button>
+            <button class="zone-btn" data-zone="sector_g" onclick="selectZone('sector_g')">
+              <span class="zone-diff" style="color:#ef4444">● DEGEN</span>
+              <span class="zone-name">Sector G</span>
+              <span class="zone-mult">Max 120x</span>
+            </button>
+          </div>
+
+          <div class="cargo-input-group">
+            <label data-i18n="exp_cargo_label">Cargo to Deploy</label>
+            <div class="cargo-input-wrap">
+              <input type="number" id="exp-cargo" value="100" min="1" step="10">
+              <span class="cargo-suffix">CARGO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="tool-card card-glass">
+          <h3 data-i18n="exp_results_title">📈 Simulation Results</h3>
+          <div class="risk-gauge-wrap">
+            <div class="risk-gauge">
+              <div id="risk-fill" class="risk-fill" style="width: 15%"></div>
+              <div id="risk-label" class="risk-label">Low Risk</div>
+            </div>
+          </div>
+          <div class="exp-results-grid">
+            <div class="exp-result">
+              <span class="exp-result-label" data-i18n="exp_success_rate">Success Rate</span>
+              <span id="exp-success" class="exp-result-value color-green">85%</span>
+            </div>
+            <div class="exp-result">
+              <span class="exp-result-label" data-i18n="exp_max_return">Max Return</span>
+              <span id="exp-max-return" class="exp-result-value color-gold">600</span>
+            </div>
+            <div class="exp-result">
+              <span class="exp-result-label" data-i18n="exp_avg_return">Avg Return (success)</span>
+              <span id="exp-avg-return" class="exp-result-value">180</span>
+            </div>
+            <div class="exp-result">
+              <span class="exp-result-label" data-i18n="exp_ev">Expected Value</span>
+              <span id="exp-ev" class="exp-result-value neon-text">+53</span>
+            </div>
+            <div class="exp-result">
+              <span class="exp-result-label" data-i18n="exp_loss_risk">Loss if Failed</span>
+              <span id="exp-loss" class="exp-result-value color-red">-100</span>
+            </div>
+            <div class="exp-result">
+              <span class="exp-result-label" data-i18n="exp_drops">Expected Drops</span>
+              <span id="exp-drops" class="exp-result-value">Common</span>
+            </div>
+          </div>
+          <div class="exp-scenarios">
+            <h4 data-i18n="exp_scenarios_title">Scenarios (10 runs)</h4>
+            <div class="scenario">
+              <span class="scenario-label" data-i18n="exp_best">🟢 Best Case</span>
+              <span id="exp-best10" class="scenario-value color-green">+5,000</span>
+            </div>
+            <div class="scenario">
+              <span class="scenario-label" data-i18n="exp_likely">🟡 Most Likely</span>
+              <span id="exp-likely10" class="scenario-value">+530</span>
+            </div>
+            <div class="scenario">
+              <span class="scenario-label" data-i18n="exp_worst">🔴 Worst Case</span>
+              <span id="exp-worst10" class="scenario-value color-red">-1,000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ WARP DRIVE ═══════════════════ -->
+  <section id="warp-drive" class="tool-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-icon">⚡</span>
+        <h2 data-i18n="warp_title">Warp Drive Calculator</h2>
+        <p class="section-desc" data-i18n="warp_desc">Set your target multiplier and see the probability of extracting before the field collapses.</p>
+      </div>
+      <div class="tool-grid warp-grid">
+        <div class="tool-card card-glass">
+          <h3 data-i18n="warp_settings">Launch Controls</h3>
+          <div class="cargo-input-group">
+            <label data-i18n="warp_cargo">Cargo Amount</label>
+            <div class="cargo-input-wrap">
+              <input type="number" id="warp-cargo" value="50" min="1" step="5" oninput="updateWarp()">
+              <span class="cargo-suffix">CARGO</span>
+            </div>
+          </div>
+          <div class="cargo-input-group">
+            <label data-i18n="warp_target">Target Multiplier</label>
+            <input type="range" id="warp-target" min="1.1" max="20" step="0.1" value="2.0" oninput="updateWarp()">
+            <div class="slider-value" id="warp-target-display">2.0x</div>
+          </div>
+        </div>
+        <div class="tool-card card-glass">
+          <h3 data-i18n="warp_results">Analysis</h3>
+          <div class="warp-results">
+            <div class="warp-result-item">
+              <span data-i18n="warp_survive">Survive Probability</span>
+              <span id="warp-survive" class="result-value color-green">48.5%</span>
+            </div>
+            <div class="warp-result-item">
+              <span data-i18n="warp_payout">If You Extract</span>
+              <span id="warp-payout" class="result-value color-gold">100 CARGO</span>
+            </div>
+            <div class="warp-result-item">
+              <span data-i18n="warp_ev_label">Expected Value</span>
+              <span id="warp-ev" class="result-value neon-text">-3.0 CARGO</span>
+            </div>
+            <div class="warp-result-item">
+              <span data-i18n="warp_edge">House Edge</span>
+              <span id="warp-edge" class="result-value">~3%</span>
+            </div>
+          </div>
+          <div class="warp-visual">
+            <div class="warp-bar">
+              <div id="warp-win-zone" class="warp-win" style="width: 48.5%">
+                <span data-i18n="warp_you">YOU</span>
+              </div>
+              <div id="warp-lose-zone" class="warp-lose">
+                <span data-i18n="warp_crash">CRASH</span>
+              </div>
+            </div>
+          </div>
+          <p class="tool-note" data-i18n="warp_note">💡 Lower multipliers = higher survival chance but lower payout. The house always has a small edge (~3%).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ WICKS DICE ═══════════════════ -->
+  <section id="dice" class="tool-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-icon">🎲</span>
+        <h2 data-i18n="dice_title">Wick's Dice Calculator</h2>
+        <p class="section-desc" data-i18n="dice_desc">Calibrate your risk. Slide the target to see win chance vs payout in real time.</p>
+      </div>
+      <div class="tool-grid dice-grid">
+        <div class="tool-card card-glass">
+          <h3 data-i18n="dice_settings">Challenge Setup</h3>
+          <div class="cargo-input-group">
+            <label data-i18n="dice_cargo">Cargo Amount</label>
+            <div class="cargo-input-wrap">
+              <input type="number" id="dice-cargo" value="50" min="1" step="5" oninput="updateDice()">
+              <span class="cargo-suffix">CARGO</span>
+            </div>
+          </div>
+          <div class="cargo-input-group">
+            <label data-i18n="dice_target">Roll Under Target</label>
+            <input type="range" id="dice-target" min="5" max="95" step="1" value="50" oninput="updateDice()">
+            <div class="slider-value" id="dice-target-display">50</div>
+          </div>
+          <div class="dice-visual">
+            <div class="dice-bar">
+              <div id="dice-win-zone" class="dice-win" style="width:50%">
+                <span data-i18n="dice_win_label">WIN</span>
+              </div>
+              <div id="dice-lose-zone" class="dice-lose">
+                <span data-i18n="dice_lose_label">WICK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tool-card card-glass">
+          <h3 data-i18n="dice_results">Odds Breakdown</h3>
+          <div class="dice-results">
+            <div class="dice-result-item">
+              <span data-i18n="dice_winchance">Win Chance</span>
+              <span id="dice-winchance" class="result-value color-green">50%</span>
+            </div>
+            <div class="dice-result-item">
+              <span data-i18n="dice_multiplier">Multiplier</span>
+              <span id="dice-multiplier" class="result-value color-gold">1.96x</span>
+            </div>
+            <div class="dice-result-item">
+              <span data-i18n="dice_if_win">If You Win</span>
+              <span id="dice-if-win" class="result-value color-green">+48.0</span>
+            </div>
+            <div class="dice-result-item">
+              <span data-i18n="dice_if_lose">If Wick Wins</span>
+              <span id="dice-if-lose" class="result-value color-red">-50.0</span>
+            </div>
+            <div class="dice-result-item">
+              <span data-i18n="dice_ev">Expected Value</span>
+              <span id="dice-ev" class="result-value neon-text">-1.0</span>
+            </div>
+          </div>
+          <p class="tool-note" data-i18n="dice_note">💡 Wider win zone = win more often, smaller payouts. Narrow win zone = big payouts, rare wins. Wick always takes ~2%.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ ROI CALCULATOR ═══════════════════ -->
+  <section id="roi" class="tool-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-icon">📊</span>
+        <h2 data-i18n="roi_title">ROI Calculator</h2>
+        <p class="section-desc" data-i18n="roi_desc">Enter your plan. The calculator shows exact outcomes for each win-rate scenario based on the zone’s official max multiplier.</p>
+      </div>
+      <div class="tool-grid roi-grid">
+
+        <!-- LEFT: Inputs -->
+        <div class="tool-card card-glass">
+          <h3 data-i18n="roi_inputs_title">Your Plan</h3>
+          <div class="cargo-input-group">
+            <label data-i18n="roi_investment">Initial Investment (USDC)</label>
+            <div class="cargo-input-wrap">
+              <input type="number" id="roi-investment" value="500" min="10" step="10" oninput="updateROI()">
+              <span class="cargo-suffix">USDC</span>
+            </div>
+          </div>
+          <div class="cargo-input-group">
+            <label data-i18n="roi_zone">Zone</label>
+            <select id="roi-zone" onchange="updateROI()">
+              <option value="odrocury">Odrocury (Easy — 6x max, ~85% success)</option>
+              <option value="roqd_mar">Roq'd Mar (Medium — 25x max, ~60% success)</option>
+              <option value="gagua07">Gagua 07 (Hard — 60x max, ~35% success)</option>
+              <option value="sector_g">Sector G (Degen — 120x max, ~15% success)</option>
+            </select>
+          </div>
+          <div class="cargo-input-group">
+            <label data-i18n="roi_runs">Expeditions per Day</label>
+            <input type="range" id="roi-runs" min="1" max="20" step="1" value="5" oninput="updateROI()">
+            <div class="slider-value" id="roi-runs-display">5</div>
+          </div>
+          <div class="cargo-input-group">
+            <label data-i18n="roi_cargo_pct_label">CARGO committed per Run (%)</label>
+            <input type="range" id="roi-pct" min="1" max="100" step="1" value="10" oninput="updateROI()">
+            <div class="slider-value" id="roi-pct-display">10%</div>
+          </div>
+
+          <!-- Zone info box -->
+          <div class="roi-zone-info" id="roi-zone-info">
+            <div class="roi-zone-stat"><span data-i18n="roi_stat_max_mult">Max multiplier</span><strong id="roi-max-mult">6x</strong></div>
+            <div class="roi-zone-stat"><span data-i18n="roi_stat_success">Est. success rate</span><strong id="roi-success-rate">85%</strong></div>
+            <div class="roi-zone-stat"><span data-i18n="roi_stat_breakeven">Break-even mult.</span><strong id="roi-breakeven-mult">—</strong></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Results -->
+        <div class="tool-card card-glass">
+          <h3 data-i18n="roi_proj_title">30-Day Projection</h3>
+          <p class="roi-subhead" data-i18n="roi_proj_sub">Assuming all wins land at each multiplier tier:</p>
+
+          <div class="roi-scenario-table">
+            <div class="roi-scenario-row roi-scenario-header">
+              <span data-i18n="roi_scen_header">Scenario</span>
+              <span data-i18n="roi_win_rate_header">Win rate</span>
+              <span data-i18n="roi_avg_mult_header">Avg mult on wins</span>
+              <span data-i18n="roi_30d_res_header">30d result</span>
+            </div>
+            <div class="roi-scenario-row roi-row-worst">
+              <span data-i18n="roi_scen_worst">🔴 Worst</span>
+              <span id="roi-sr-0">0%</span>
+              <span>—</span>
+              <span id="roi-result-worst">-$0</span>
+            </div>
+            <div class="roi-scenario-row roi-row-cons">
+              <span data-i18n="roi_scen_cons">🟠 Conservative</span>
+              <span id="roi-sr-1">85%</span>
+              <span id="roi-mult-cons">1.5x</span>
+              <span id="roi-result-cons">$0</span>
+            </div>
+            <div class="roi-scenario-row roi-row-opt">
+              <span data-i18n="roi_scen_opt">🟡 Optimistic</span>
+              <span id="roi-sr-2">85%</span>
+              <span id="roi-mult-opt">3x</span>
+              <span id="roi-result-opt">$0</span>
+            </div>
+            <div class="roi-scenario-row roi-row-max">
+              <span data-i18n="roi_scen_max">⭐ Jackpot</span>
+              <span id="roi-sr-3">85%</span>
+              <span id="roi-mult-max">6x</span>
+              <span id="roi-result-max">$0</span>
+            </div>
+          </div>
+
+          <div class="roi-details" style="margin-top:16px">
+            <div class="roi-detail-item">
+              <span data-i18n="roi_runs_30d">Total Runs (30d)</span>
+              <span id="roi-total-runs">150</span>
+            </div>
+            <div class="roi-detail-item">
+              <span data-i18n="roi_cargo_run">CARGO per run</span>
+              <span id="roi-cargo-per-run">—</span>
+            </div>
+            <div class="roi-detail-item">
+              <span data-i18n="roi_cargo_risk">Total CARGO at risk</span>
+              <span id="roi-total-cargo">—</span>
+            </div>
+          </div>
+
+          <p class="tool-note" id="roi-warning">⚠️ Projections use the zone’s official max multiplier from docs. Actual win multipliers are unknown until the game launches. Success rate estimated from doc descriptions. NFA/DYOR.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FLEET REFERENCE ═══════════════════ -->
+  <section id="reference" class="tool-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-icon">📖</span>
+        <h2 data-i18n="ref_title">Fleet Reference Guide</h2>
+        <p class="section-desc" data-i18n="ref_desc">Essentials for new Commanders. Learn what you need to build a fleet, directly from the official docs.</p>
+      </div>
+
+      <div class="ref-grid tool-grid">
+        <!-- Minting Costs -->
+        <div class="tool-card card-glass">
+          <h3 data-i18n="ref_minting_title">Minting Blueprints</h3>
+          <p class="ref-text" data-i18n="ref_minting_desc">Minting creates random 1★ to 5★ Workers or Ships. Higher blueprints cost more CARGO but guarantee higher Mining Power (MP) brackets.</p>
+          <div class="ref-list">
+            <div class="ref-item"><span class="color-standard">Standard</span> <strong>50 CARGO</strong></div>
+            <div class="ref-item"><span class="color-advanced">Advanced</span> <strong>200 CARGO</strong></div>
+            <div class="ref-item"><span class="color-prototype">Prototype</span> <strong>500 CARGO</strong></div>
+            <div class="ref-item"><span class="color-quantum">Quantum</span> <strong>1,000 CARGO</strong></div>
+          </div>
+        </div>
+
+        <!-- Workers -->
+        <div class="tool-card card-glass">
+          <h3 data-i18n="ref_workers_title">👷 Workers</h3>
+          <p class="ref-text" data-i18n="ref_workers_desc">Workers provide <strong>Mining Power (MP)</strong>. A fleet's total MP determines your extraction capability. Minting rolls a star rating (luck-based) affecting MP.</p>
+          <div class="ref-list">
+            <div class="ref-item"><span>1★ Worker</span> <strong>44% Chance</strong></div>
+            <div class="ref-item"><span>2★ Worker</span> <strong>35% Chance</strong></div>
+            <div class="ref-item"><span>3★ Worker</span> <strong>15% Chance</strong></div>
+            <div class="ref-item"><span>4★ Worker</span> <strong>5% Chance</strong></div>
+            <div class="ref-item"><span>5★ Worker</span> <strong style="color:var(--neon-cyan)">1% Chance</strong></div>
+          </div>
+        </div>
+
+        <!-- Ships -->
+        <div class="tool-card card-glass">
+          <h3 data-i18n="ref_ships_title">🚀 Spaceships</h3>
+          <p class="ref-text" data-i18n="ref_ships_desc">Ships set your <strong>Crew Capacity</strong>. You can have max 10 Ships per fleet. Better rarity ships hold more workers per slot.</p>
+          <div class="ref-list">
+            <div class="ref-item"><span>Common</span> <strong>1 Seat</strong></div>
+            <div class="ref-item"><span>Uncommon</span> <strong>2 Seats</strong></div>
+            <div class="ref-item"><span>Rare</span> <strong>3 Seats</strong></div>
+            <div class="ref-item"><span>Epic</span> <strong>4 Seats</strong></div>
+            <div class="ref-item"><span>Legendary</span> <strong>5 Seats</strong></div>
+          </div>
+        </div>
+
+        <!-- Fuel -->
+        <div class="tool-card card-glass">
+          <h3 data-i18n="ref_fuel_title">⛽ Fleet Fuel</h3>
+          <p class="ref-text" data-i18n="ref_fuel_desc">Fuel is operational energy. A brand-new fleet starts at 100%. Every expedition burns fuel. When your fleet gets low, you must refuel using CARGO.</p>
+          <div class="ref-list">
+            <div class="ref-item"><span>Max Fuel</span> <strong>100%</strong></div>
+            <div class="ref-item"><span>Action</span> <strong>Burns per run</strong></div>
+            <div class="ref-item"><span>Refuel Cost</span> <strong>Paid in CARGO</strong></div>
+            <div class="ref-item"><span>0% Fuel</span> <strong style="color:#ef4444">Grounded!</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-footer">
+        <a href="https://cryptomines.app?ref=39f3cdf29cd1" target="_blank" rel="noopener" class="btn-primary">
+          🚀 Start Building Your Fleet
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ MARKETPLACE TRACKER ═══════════════════ -->
+  <section id="marketplace" class="tool-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-icon">📡</span>
+        <h2 data-i18n="market_title">Marketplace Tracker</h2>
+        <p class="section-desc" data-i18n="market_desc">Monitor fleet asset prices, trends, and deals in real time. Coming soon — structure ready for live data integration.</p>
+      </div>
+      <div class="tool-card card-glass marketplace-coming">
+        <div class="coming-soon-content">
+          <div class="coming-icon">📡</div>
+          <h3 data-i18n="market_coming_title">Scanning the Market...</h3>
+          <p data-i18n="market_coming_desc">The Marketplace Tracker will connect to live game data as soon as the economy stabilizes. Features planned:</p>
+          <div class="coming-features">
+            <div class="coming-feature">
+              <span>📊</span>
+              <span data-i18n="market_feat1">Price tracking for Workers, Ships & Fleets</span>
+            </div>
+            <div class="coming-feature">
+              <span>📈</span>
+              <span data-i18n="market_feat2">Price history & trend analysis</span>
+            </div>
+            <div class="coming-feature">
+              <span>🔔</span>
+              <span data-i18n="market_feat3">Deal alerts for undervalued assets</span>
+            </div>
+            <div class="coming-feature">
+              <span>💰</span>
+              <span data-i18n="market_feat4">MP-per-USDC efficiency ranking</span>
+            </div>
+          </div>
+          <a href="https://cryptomines.app?ref=39f3cdf29cd1" target="_blank" class="btn-primary btn-glow" data-i18n="market_cta">Start Playing — Be Ready When It Drops</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ HOW TO START ═══════════════════ -->
+  <section id="how-to-start" class="tool-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-icon">🎯</span>
+        <h2 data-i18n="how_title">How to Start in 5 Minutes</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card card-glass">
+          <div class="step-number">01</div>
+          <h4 data-i18n="how_step1_title">Connect Wallet</h4>
+          <p data-i18n="how_step1_desc">Connect your wallet on Base network. Make sure you have USDC ready.</p>
+        </div>
+        <div class="step-card card-glass">
+          <div class="step-number">02</div>
+          <h4 data-i18n="how_step2_title">Deposit USDC</h4>
+          <p data-i18n="how_step2_desc">Deposit USDC to fund your operations. This is your bridge into the game economy.</p>
+        </div>
+        <div class="step-card card-glass">
+          <div class="step-number">03</div>
+          <h4 data-i18n="how_step3_title">Get Cargo</h4>
+          <p data-i18n="how_step3_desc">Exchange USDC for Cargo at the Black Market. Cargo powers everything inside the game.</p>
+        </div>
+        <div class="step-card card-glass">
+          <div class="step-number">04</div>
+          <h4 data-i18n="how_step4_title">Build Your Fleet</h4>
+          <p data-i18n="how_step4_desc">Get Workers and Ships from the Marketplace. Assemble them in the Hangar. Name your fleet.</p>
+        </div>
+        <div class="step-card card-glass">
+          <div class="step-number">05</div>
+          <h4 data-i18n="how_step5_title">Deploy & Extract</h4>
+          <p data-i18n="how_step5_desc">Pick your zone. Commit Cargo. Send your crew. Extract items and convert to Cargo. Repeat or cash out.</p>
+        </div>
+        <div class="step-card card-glass step-cta">
+          <div class="step-number">🚀</div>
+          <h4 data-i18n="how_step_cta_title">Ready, Commander?</h4>
+          <p data-i18n="how_step_cta_desc">Join through my link for Welcome Rewards — guaranteed Salvage on your first expeditions.</p>
+          <a href="https://cryptomines.app?ref=39f3cdf29cd1" target="_blank" class="btn-primary btn-glow" data-i18n="how_step_cta_btn">Join My Fleet →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-icon">⛏️</span>
+          <span class="brand-text">Commander<span class="brand-accent">Tools</span></span>
+          <p class="footer-tagline" data-i18n="footer_tagline">Built by a veteran Commander. For the community.</p>
+        </div>
+        <div class="footer-links">
+          <h4 data-i18n="footer_resources">Resources</h4>
+          <a href="https://docs.cryptomines.app" target="_blank" id="footer-docs-link" data-i18n="footer_docs">Official Docs</a>
+          <a href="https://docs.cryptomines.app/pancho-system/veterans/" target="_blank" id="footer-vets-link" data-i18n="footer_veterans">Veterans Link</a>
+          <a href="https://cryptomines.app?ref=39f3cdf29cd1" target="_blank" id="footer-game-link" data-i18n="footer_play">Play CryptoMines</a>
+        </div>
+        <div class="footer-referral">
+          <h4 data-i18n="footer_join">Join the Crew</h4>
+          <p data-i18n="footer_join_desc">Use my referral link for Welcome Rewards (Salvage) on your first expeditions.</p>
+          <a href="https://cryptomines.app?ref=39f3cdf29cd1" target="_blank" class="btn-primary" data-i18n="footer_join_btn">🚀 Join with Bonus</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer_disclaimer">Community tool — not affiliated with Vortrius. Use tools as estimates only. NFA/DYOR.</p>
+        <p>Made with ⛏️ by <a href="https://x.com/stakeados" target="_blank" rel="noopener" class="footer-x-link">@stakeados</a> — Legacy Day-1 Commander</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════ FLOATING CTA ═══════════════════ -->
+  <div id="floating-cta" class="floating-cta">
+    <a href="https://cryptomines.app?ref=39f3cdf29cd1" target="_blank" class="btn-primary btn-glow btn-float">
+      <span>🚀</span>
+      <span data-i18n="float_cta">Play Now</span>
+    </a>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
